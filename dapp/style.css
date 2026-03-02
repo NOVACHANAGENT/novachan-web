@@ -1,0 +1,247 @@
+:root {
+  --bg: #010816;
+  --sidebar: rgba(3, 12, 30, 0.95);
+  --panel: rgba(5, 18, 38, 0.85);
+  --card: rgba(10, 30, 60, 0.6);
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #45a5ff;
+  --muted: rgba(235, 244, 255, 0.7);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: #f8fbff;
+}
+
+.console {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.brand img { width: 50px; height: 50px; }
+
+.eyebrow {
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+nav a {
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a.active,
+nav a:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+.primary,
+.ghost,
+button {
+  border-radius: 999px;
+  border: none;
+  padding: 0.65rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary { background: #fff; color: #061126; }
+.ghost { background: transparent; border: 1px solid var(--border); color: #fff; }
+.ghost:disabled,
+.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.session {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.2rem;
+  background: rgba(0,0,0,0.25);
+}
+
+..session dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.
+.session dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.
+.session dd {
+  margin: 0.25rem 0 0;
+}
+
+code {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.35rem 0.5rem;
+  display: inline-block;
+  word-break: break-all;
+}
+
+.mini-log ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+main {
+  padding: 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hero {
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 2rem;
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.hero-cards {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.hero-cards article {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  background: var(--card);
+}
+
+.hero-panel {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.2rem;
+  background: rgba(3,10,24,0.9);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.5rem;
+  background: var(--panel);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.metrics article {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem;
+  background: rgba(3,10,24,0.8);
+}
+
+.module-grid .grid {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.module-grid article {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.2rem;
+  background: rgba(4,12,26,0.85);
+}
+
+.text-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  padding: 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.feed {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.feed li {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  background: rgba(4, 12, 24, 0.8);
+}
+
+.console-log {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem;
+  background: rgba(2,8,18,0.8);
+  max-height: 260px;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .console { grid-template-columns: 1fr; }
+  .sidebar { position: sticky; top: 0; z-index: 5; }
+}

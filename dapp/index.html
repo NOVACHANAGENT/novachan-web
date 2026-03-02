@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVACHAN Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+</head>
+<body>
+  <div class="console">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="public-logo.png" alt="NOVACHAN" />
+        <div>
+          <strong>NOVACHAN</strong>
+        </div>
+      </div>
+      <nav>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#missions">Missions</a>
+        <a href="#modules">Modules</a>
+        <a href="#intel">Intel</a>
+        <a href="#logs">Logs</a>
+        <a href="https://x.com/NOVACHANAGENT" target="_blank" rel="noopener">Twitter ↗</a>
+      </nav>
+      <div class="session">
+        <header>
+          <p class="eyebrow">Session</p>
+          <button id="connectBtn" class="primary">Activate Session</button>
+          <button id="disconnectBtn" class="ghost" disabled>Terminate</button>
+        </header>
+        <dl>
+          <div>
+            <dt>Status</dt>
+            <dd id="connectionStatus">Standby</dd>
+          </div>
+          <div>
+            <dt>Operator Wallet</dt>
+            <dd><code id="publicKey">Not linked</code></dd>
+          </div>
+          <div>
+            <dt>Latency</dt>
+            <dd id="latency">-- ms</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="mini-log">
+        <p class="eyebrow">Recent Events</p>
+        <ul id="miniFeed">
+          <li>Awaiting operator input…</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero" id="overview">
+        <div>
+          <p class="eyebrow">Live Console</p>
+          <h1>Operate every private Solana transfer from one cockpit.</h1>
+          <p class="lede">Stream Sentinel intel, manage tunnels, and watch guardian stats in real time.</p>
+          <div class="hero-cards">
+            <article>
+              <small>Vault Solvency</small>
+              <strong id="solvency">110%</strong>
+            </article>
+            <article>
+              <small>Active Missions</small>
+              <strong id="missionsCount">0</strong>
+            </article>
+            <article>
+              <small>Automation Credits</small>
+              <strong id="credits">0</strong>
+            </article>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <p class="eyebrow">Decoy ratio</p>
+          <h3 id="decoyRatio">-</h3>
+          <p class="muted">Decoy hops per real hop.</p>
+        </div>
+      </section>
+
+      <section class="panel metrics" aria-label="Telemetry">
+        <article>
+          <p class="eyebrow">Guardian Uptime</p>
+          <h3 id="guardianUptime">-</h3>
+        </article>
+        <article>
+          <p class="eyebrow">Specter Overrides</p>
+          <h3 id="overrides">-</h3>
+        </article>
+        <article>
+          <p class="eyebrow">Compliance Tickets</p>
+          <h3 id="compliance">-</h3>
+        </article>
+        <article>
+          <p class="eyebrow">Latency</p>
+          <h3 id="latencyTelemetry">-</h3>
+        </article>
+      </section>
+
+      <section class="panel module-grid" id="modules">
+        <header>
+          <div>
+            <p class="eyebrow">Modules</p>
+            <h2>Deploy the utility you need.</h2>
+          </div>
+          <button class="ghost">Manage Playbooks</button>
+        </header>
+        <div class="grid">
+          <article>
+            <h3>Blue Tunnels</h3>
+            <p>Adaptive multi-hop transfers with programmable decoys.</p>
+            <button class="text-link">Open module →</button>
+          </article>
+          <article>
+            <h3>Echo Relays</h3>
+            <p>Claimless payouts with viewing keys for auditors.</p>
+            <button class="text-link">Issue relay →</button>
+          </article>
+          <article>
+            <h3>Glacier Pools</h3>
+            <p>Shared anonymity sets backed by guardian collateral.</p>
+            <button class="text-link">Join pool →</button>
+          </article>
+          <article>
+            <h3>Nova Intel</h3>
+            <p>AI risk feed highlighting validators and latency spikes.</p>
+            <button class="text-link">View intel →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel split" id="missions">
+        <div>
+          <header>
+            <p class="eyebrow">Mission Feed</p>
+            <h2>Live operations</h2>
+          </header>
+          <ul class="feed" id="missionFeed"></ul>
+        </div>
+        <div>
+          <header>
+            <p class="eyebrow">Specter Log</p>
+            <h2>Automation traces</h2>
+          </header>
+          <ul class="feed" id="specterFeed"></ul>
+        </div>
+      </section>
+
+      <section class="panel" id="logs">
+        <header>
+          <p class="eyebrow">Console Output</p>
+          <h2>Telemetry stream</h2>
+        </header>
+        <div class="console-log" id="consoleLog"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
